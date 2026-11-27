@@ -17,12 +17,12 @@ class PaginationHelper
 
     public function getPage(): int
     {
-        return $this->request->getQueryParams()['page'] ?? 1;
+        return $this->readPositiveInt('page', 1);
     }
 
-    public function getLimit(): int
+    public function getLimit(int $default = 10): int
     {
-        return $this->request->getQueryParams()['limit'] ?? 10;
+        return $this->readPositiveInt('limit', $default);
     }
 
     public function processQueryFilters(): array
@@ -55,7 +55,23 @@ class PaginationHelper
 
     private static function _calculateOfsset($page, $resultsPerPage = 10)
     {
+        if ($page - 1 > intdiv(PHP_INT_MAX, $resultsPerPage)) {
+            throw new BadRequestException('Page ' . $page . ' is too high');
+        }
         return ($page - 1) * $resultsPerPage;
+    }
+
+    private function readPositiveInt(string $name, int $default): int
+    {
+        $value = $this->request->getQueryParams()[$name] ?? null;
+        if ($value === null) {
+            return $default;
+        }
+        $number = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($number === false) {
+            throw new BadRequestException("Query parameter $name must be a positive integer");
+        }
+        return $number;
     }
 
     public function processQuery(Query $query): Query

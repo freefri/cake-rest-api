@@ -31,7 +31,7 @@ trait RestApiPaginationTrait
 
     protected function getPage(): int
     {
-        return (int)($this->request->getQueryParams()['page'] ?? 1);
+        return (new PaginationHelper($this->request))->getPage();
     }
 
     protected function setDefaultLimit(int $defaultLimit): self
@@ -42,7 +42,7 @@ trait RestApiPaginationTrait
 
     protected function getLimit(): int
     {
-        return (int)($this->request->getQueryParams()['limit'] ?? $this->_defaultLimit);
+        return (new PaginationHelper($this->request))->getLimit($this->_defaultLimit);
     }
 
     protected function getPaginatedResult(Query $query, string $host): array
