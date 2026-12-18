@@ -29,7 +29,7 @@
     "ext-mbstring": "*",
     "ext-json": "*",
     "cakephp/cakephp": "^5.4.4",
-    "cakephp/migrations": "^4.6 || ^5.0",
+    "cakephp/migrations": "^5.2.6",
     "eduplex-api/cake-api-swagger": "^0.3.1",
     "bshaffer/oauth2-server-php": "~1.14",
     "composer/composer": "^2.0"
